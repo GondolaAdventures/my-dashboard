@@ -3,65 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Dashboard</title>
+  <title>Minesweeper</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar__brand">
-        <span class="sidebar__logo">◆</span>
-        <span class="sidebar__name">Dashboard</span>
-      </div>
-      <nav class="sidebar__nav">
-        <a href="#" class="sidebar__link is-active">Overview</a>
-        <a href="#" class="sidebar__link">Analytics</a>
-        <a href="#" class="sidebar__link">Customers</a>
-        <a href="#" class="sidebar__link">Reports</a>
-        <a href="#" class="sidebar__link">Settings</a>
-      </nav>
-    </aside>
+  <main class="game">
+    <h1 class="game__title">Minesweeper</h1>
 
-    <!-- Main -->
-    <div class="main">
-      <!-- Navbar -->
-      <header class="navbar">
-        <h1 class="navbar__title">Overview</h1>
-        <div class="navbar__actions">
-          <input class="navbar__search" type="search" placeholder="Search..." />
-          <button id="refreshBtn" class="navbar__btn">Refresh</button>
-          <div class="navbar__avatar">CT</div>
-        </div>
-      </header>
-
-      <!-- Content -->
-      <main class="content">
-        <section class="cards">
-          <article class="card">
-            <p class="card__label">Total Users</p>
-            <p class="card__value" data-stat="users">0</p>
-            <p class="card__trend card__trend--up">+12.5% this month</p>
-          </article>
-          <article class="card">
-            <p class="card__label">Revenue</p>
-            <p class="card__value" data-stat="revenue">$0</p>
-            <p class="card__trend card__trend--up">+8.2% this month</p>
-          </article>
-          <article class="card">
-            <p class="card__label">Active Sessions</p>
-            <p class="card__value" data-stat="sessions">0</p>
-            <p class="card__trend card__trend--down">-3.1% this month</p>
-          </article>
-          <article class="card">
-            <p class="card__label">Conversion Rate</p>
-            <p class="card__value" data-stat="conversion">0%</p>
-            <p class="card__trend card__trend--up">+1.8% this month</p>
-          </article>
-        </section>
-      </main>
+    <div class="panel">
+      <div class="panel__stat" id="mineCount" title="Mines remaining">💣 010</div>
+      <button class="panel__face" id="face" title="New game">🙂</button>
+      <div class="panel__stat" id="timer" title="Time">⏱ 000</div>
     </div>
-  </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="controls">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="beginner">Beginner (9×9, 10)</option>
+        <option value="intermediate">Intermediate (16×16, 40)</option>
+        <option value="expert">Expert (16×30, 99)</option>
+      </select>
+      <button id="newGame">New Game</button>
+    </div>
+
+    <p class="hint">Left-click to reveal · Right-click to flag</p>
+  </main>
 
   <script src="script.js"></script>
 </body>
